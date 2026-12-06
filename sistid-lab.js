@@ -167,7 +167,7 @@ function initMap(){
  if(typeof L==='undefined'){el.innerHTML='<div class="map-fail">A biblioteca do mapa não foi carregada. Confira se a pasta "leaflet" está junto dos arquivos do protótipo.</div>';return;}
  const map=L.map(el,{zoomControl:true,worldCopyJump:false,zoomAnimation:false,fadeAnimation:false,markerZoomAnimation:false});mapObj=map;
  if(mapF.base==='sat')L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:17,attribution:'Imagens: Esri, Maxar, Earthstar Geographics'}).addTo(map);
- if(mapF.base==='osm')L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map);
+ if(mapF.base==='osm')L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:17,attribution:'Mapa de ruas: Esri, HERE, Garmin, © OpenStreetMap'}).addTo(map);
  L.control.scale({imperial:false}).addTo(map);
  const all=[],tids=[];const dark=mapF.base!=='osm';
  const onPick=(kind,id)=>()=>{mapSel={kind,id};$('#mapSelBox').innerHTML=sidePanel();};
@@ -681,7 +681,7 @@ function initThemeMap(){
  if(thObj){try{thObj.remove();}catch(e){}thObj=null;}
  if(typeof L==='undefined'){el.innerHTML='<div class="map-fail">A biblioteca do mapa não foi carregada. Confira se a pasta "leaflet" está junto dos arquivos do protótipo.</div>';return;}
  const d=themeDef(theme),map=L.map(el,{zoomControl:true,zoomAnimation:false,fadeAnimation:false,markerZoomAnimation:false});thObj=map;
- if(thBase==='osm')L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map);
+ if(thBase==='osm')L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:17,attribution:'Mapa de ruas: Esri, HERE, Garmin, © OpenStreetMap'}).addTo(map);
  if(thBase==='sat')L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:17,attribution:'Imagens: Esri, Maxar, Earthstar Geographics'}).addTo(map);
  L.control.scale({imperial:false}).addTo(map);
  const marks=[],polys=[],all=[];
@@ -831,7 +831,7 @@ function initTermMap(){
  if(typeof L==='undefined'){el.innerHTML='<div class="map-fail">A biblioteca do mapa não foi carregada. Confira se a pasta "leaflet" está junto dos arquivos do protótipo.</div>';return;}
  const t=terr(tId);if(!t||t.lat==null)return;
  const map=L.map(el,{zoomControl:true,zoomAnimation:false,fadeAnimation:false,markerZoomAnimation:false});tdObj=map;
- if(tdBase==='osm')L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map);
+ if(tdBase==='osm')L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:17,attribution:'Mapa de ruas: Esri, HERE, Garmin, © OpenStreetMap'}).addTo(map);
  if(tdBase==='sat')L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:17,attribution:'Imagens: Esri, Maxar, Earthstar Geographics'}).addTo(map);
  L.control.scale({imperial:false}).addTo(map);
  const c=thPos(t),all=[],ap=isApprox(t),hasLim=PHASES.indexOf(t.situacao)>=1;
@@ -986,7 +986,7 @@ function initAlMap(){
  if(typeof L==='undefined'){el.innerHTML='<div class="map-fail">A biblioteca do mapa não foi carregada. Confira se a pasta "leaflet" está junto dos arquivos do protótipo.</div>';return;}
  const a=pick(alId,'alerts'),t=a&&terr(a.territoryId);if(!a||!t||a.lat==null)return;
  const map=L.map(el,{zoomControl:true,zoomAnimation:false,fadeAnimation:false,markerZoomAnimation:false});alObj=map;
- if(alBase==='osm')L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap'}).addTo(map);
+ if(alBase==='osm')L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',{maxZoom:17,attribution:'Mapa de ruas: Esri, HERE, Garmin, © OpenStreetMap'}).addTo(map);
  if(alBase==='sat')L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:17,attribution:'Imagens: Esri, Maxar, Earthstar Geographics'}).addTo(map);
  L.control.scale({imperial:false}).addTo(map);
  map.setView([a.lat,a.lon],12);
