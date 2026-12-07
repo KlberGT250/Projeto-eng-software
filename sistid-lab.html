@@ -10,9 +10,9 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap">
   <link rel="stylesheet" href="./leaflet/leaflet.css">
-  <link rel="stylesheet" href="./sistid-lab.css?v=20261206z">
+  <link rel="stylesheet" href="./sistid-lab.css?v=20261206zc">
   <script src="./leaflet/leaflet.js"></script>
-  <script src="./sistid-lab.js?v=20261206z" defer></script>
+  <script src="./sistid-lab.js?v=20261206zc" defer></script>
 </head>
 <body>
   <div class="si-shell">
@@ -28,14 +28,9 @@
       <button type="button" class="si-atalho" data-view="thematic"><span class="material-symbols-rounded" aria-hidden="true">layers</span><span class="si-atalho-texto">Mapas temáticos</span></button>
       <button type="button" class="si-atalho" data-view="audit"><span class="material-symbols-rounded" aria-hidden="true">fact_check</span><span class="si-atalho-texto">Auditoria</span></button>
       <button type="button" class="si-atalho" data-view="sync"><span class="material-symbols-rounded" aria-hidden="true">cloud_off</span><span class="si-atalho-texto">Uso offline</span></button>
-      <div class="si-grupo">
-        <button type="button" class="si-atalho nav-sub-btn" id="btToggle" aria-expanded="true" aria-controls="btSub"><span class="material-symbols-rounded" aria-hidden="true">landscape</span><span class="si-atalho-texto">Base territorial</span><span class="material-symbols-rounded si-seta" id="btSeta" aria-hidden="true">expand_more</span></button>
-        <div class="si-sub nav-sub" id="btSub" role="group" aria-label="Base territorial">
-          <button type="button" class="si-atalho" data-view="bt-territories"><span class="material-symbols-rounded" aria-hidden="true">terrain</span><span class="si-atalho-texto">Terras</span></button>
-          <button type="button" class="si-atalho" data-view="bt-communities"><span class="material-symbols-rounded" aria-hidden="true">groups</span><span class="si-atalho-texto">Comunidades</span></button>
-          <button type="button" class="si-atalho" data-view="bt-alerts"><span class="material-symbols-rounded" aria-hidden="true">warning</span><span class="si-atalho-texto">Alertas</span></button>
-        </div>
-      </div>
+      <button type="button" class="si-atalho" data-view="bt-territories"><span class="material-symbols-rounded" aria-hidden="true">terrain</span><span class="si-atalho-texto">Terras</span></button>
+      <button type="button" class="si-atalho" data-view="bt-communities"><span class="material-symbols-rounded" aria-hidden="true">groups</span><span class="si-atalho-texto">Comunidades</span></button>
+      <button type="button" class="si-atalho" data-view="bt-alerts"><span class="material-symbols-rounded" aria-hidden="true">warning</span><span class="si-atalho-texto">Alertas</span></button>
     </nav>
     <div class="si-inferior"><button type="button" class="si-atalho si-sair" id="btSair" data-action="logout"><span class="material-symbols-rounded" aria-hidden="true">logout</span><span class="si-atalho-texto">Sair da conta</span></button><div class="si-rodape">Rodapé aqui</div></div>
   </aside>

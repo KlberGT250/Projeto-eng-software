@@ -118,7 +118,7 @@ const notice=()=>noticeVisible?`<div class="proto"><span><strong>Protótipo acad
 function toast(text,desc){text=String(text||'');if(desc===undefined){const m=text.match(/^(.{6,80}?[.:])\s+(.+)$/);if(m){text=m[1].replace(/[.:]$/,'');desc=m[2];}}const t=$('#toast');t.innerHTML=`<div><p class="toast-t">${esc(text)}</p>${desc?`<p class="toast-d">${esc(desc)}</p>`:''}</div><button type="button" class="toast-x" aria-label="Fechar aviso"><span class="material-symbols-rounded" aria-hidden="true">close</span></button>`;t.querySelector('.toast-x').addEventListener('click',()=>t.classList.remove('show'));t.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.classList.remove('show'),4000);}
 /* Registro de auditoria: cada entrada guarda data/hora, perfil, ação, alvo e resultado, e é encadeada à anterior por um selo (checksum). */
 const fnv=str=>{let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return h.toString(16).padStart(8,'0');};
-const CATS={Imagem:'Imagens',Processamento:'Imagens',Offline:'Uso offline',Sincronização:'Uso offline',Conexão:'Uso offline',Terra:'Base territorial',Alerta:'Alertas',Consentimento:'Comunidades',Comparação:'Consulta e exportação','Mapa temático':'Consulta e exportação',Consulta:'Consulta e exportação',Exportação:'Consulta e exportação',Perfil:'Acesso',Acesso:'Acesso'};
+const CATS={Imagem:'Imagens',Processamento:'Imagens',Offline:'Uso offline',Sincronização:'Uso offline',Conexão:'Uso offline',Terra:'Terras',Alerta:'Alertas',Consentimento:'Comunidades',Comparação:'Consulta e exportação','Mapa temático':'Consulta e exportação',Consulta:'Consulta e exportação',Exportação:'Consulta e exportação',Perfil:'Acesso',Acesso:'Acesso'};
 const KIND_OF=a=>a==='Consulta'?'leitura':(a==='Comparação'||a==='Mapa temático'||a==='Exportação')?'exportação':'alteração';
 const auditSig=a=>[a.prev,a.seq,a.ts,a.who,a.action,a.detail,a.result].join('|');
 function log(action,detail,o={}){
@@ -416,7 +416,7 @@ function comparePage(){
   row('Terra Indígena','FUNAI (simulado)',esc(t.name),`${fmt(t.areaHa)} ha`,btn('show-terr-map','Ver no mapa','bt',`data-id="${t.id}"`)),
   row('Alertas no período','INPE DETER (simulado)',`${al.length} alerta(s)`,`${String(alHa.toFixed(1)).replace('.',',')} ha`,btn('go-alerts','Ver alertas','bt')),
   row('Perda estimada nesta comparação','Imagens A e B',`CMP-${t.id}-${before.id}-${after.id}`,`${fmt(an.loss)} ha`,'-'),
-  row('Comunidades','Base territorial',`${commsOf(t.id).length} comunidade(s)`,revoked(t.id)?'Consentimento revogado':'Sem bloqueio',btn('go-communities','Ver comunidades','bt'))]);
+  row('Comunidades','Comunidades',`${commsOf(t.id).length} comunidade(s)`,revoked(t.id)?'Consentimento revogado':'Sem bloqueio',btn('go-communities','Ver comunidades','bt'))]);
  const srcT=table(['Nome','Fonte','Atualização','Data da fonte'],[row('Terras Indígenas','FUNAI (simulado)',dt(t.updated),dt(t.updated)),row('Imagem A',esc(before.platform||before.source),dt(before.date),dt(before.date)),row('Imagem B',esc(after.platform||after.source),dt(after.date),dt(after.date)),row('Alertas territoriais','INPE DETER (simulado)',al.length?dt(al.map(x=>x.date).sort().pop()):'-','-')]);
  const trans=table(['De','Para','Área','% da terra'],[
   row(`${sw(CLS.floresta)}Floresta`,`${sw(CLS.pastagem)}Pastagem`,`${fmt(an.toPast)} ha`,pctT(an.toPast)),
@@ -654,7 +654,7 @@ function stripHtml(list,a,b){
 /* Referências de organização: legenda com quantidade por classe e ficha técnica (cartogramas do IBGE), painel de estatísticas por classe (plataforma MapBiomas), legenda das camadas ativas e coordenadas do cursor (TerraBrasilis). */
 let thObj=null,thBase='osm',thSel=null;
 const NOD='#C7C7C7';
-const TH_GROUPS=[['Base territorial',['fundiaria','desintrusao','acesso']],['Monitoramento',['cobertura','perda','alertas']]];
+const TH_GROUPS=[['Território',['fundiaria','desintrusao','acesso']],['Monitoramento',['cobertura','perda','alertas']]];
 function firstCover(t){const l=compareList(t.id);return l.length?l[0].forestPct:null;}
 function latestCover(t){const l=compareList(t.id);return l.length?l[l.length-1].forestPct:null;}
 function themeDef(th){
@@ -875,7 +875,7 @@ function detailPage(){
  const cs=commsOf(t.id),al=alertsOf(t.id),imgs=db.images.filter(i=>i.territoryId===t.id&&canSee(i.access));
  const cur=PHASES.indexOf(t.situacao),trad=(t.modalidade||MODALIDADES[0])===MODALIDADES[0];
  const stg=trad?table(['Etapa','Responsável','Situação'],STAGES.map(([ph,l,r],i)=>row(esc(l),esc(r),i<cur||(i===cur&&ph==='Regularizada')?'<span class="tag ok">Concluída</span>':i===cur?'<span class="tag warn">Em andamento</span>':'<span class="tag neutral">Não iniciada</span>'))):`<p class="note">Terras do tipo "${esc(t.modalidade)}" não passam pelo rito do Decreto 1.775/1996. A situação é tratada à parte pelo órgão indigenista.</p>`;
- const hist=db.audit.filter(a=>a.cat==='Base territorial'&&a.detail.includes(t.name)).slice(0,6);
+ const hist=db.audit.filter(a=>(a.cat==='Terras'||a.cat==='Base territorial')&&a.detail.includes(t.name)).slice(0,6);
  const sob=(t.sobrep||[]).length?table(['Base','Descrição','Área sobreposta','Situação'],t.sobrep.map(x=>row(esc(x.tipo),esc(x.desc),`${fmt(x.ha)} ha`,tag(x.sit)))):'<p class="note">Nenhuma sobreposição registrada.'+(t.situacao==='Em estudo'?' A terra ainda não tem limites definidos, então o cruzamento só será feito depois da delimitação.':'')+'</p>';
  return title(t.name,esc(t.desc),`${btn('go-territories','← Voltar','b2')}${ifEdit(btn('edit-territory','Editar terra','b2',`data-id="${t.id}"`))}`)
  +`<div class="fase"><span class="lbl">Fase do procedimento</span>${PHASES.map((x,i)=>`<div class="${i<cur?'d':i===cur?'c':''}"><i>${i+1}</i>${esc(x)}</div>`).join('')}</div>`
@@ -1206,14 +1206,11 @@ function render(){
  if(view!=='bt-alerts'&&alObj){try{alObj.remove();}catch(e){}alObj=null;}
  if(view==='map'&&mapObj){try{mapView={c:mapObj.getCenter(),z:mapObj.getZoom()};}catch(e){}}
  page.innerHTML=(VIEWS[view]||mapPage)();
- if(view.startsWith('bt-')){const bt=$('#btSub');if(bt&&bt.hidden){bt.hidden=false;$('#btToggle').setAttribute('aria-expanded','true');}}
- if(typeof setaSub==='function')setaSub();
  if(!online)page.insertAdjacentHTML('afterbegin',`<div class="off-banner"><span><strong>Modo offline simulado.</strong> Só aparecem as imagens preparadas para uso offline. As alterações ficam na fila de envio.</span><span class="row">${btn('toggle-connection','Voltar para conectado','b2')}</span></div>`);
- $('#btToggle')?.classList.toggle('has-active',view.startsWith('bt-'));
  const activeView=view==='image'?'catalog':view==='bt-detail'?'bt-territories':view==='bt-community'?'bt-communities':view;
  $$('.nav button[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===activeView));
  $('#connText').textContent=online?'Conectado (simulado)':'Offline (simulado)';
- const PL={map:'Mapa',catalog:'Catálogo de imagens',image:'Detalhe da imagem',compare:'Comparação temporal',thematic:'Mapas temáticos',audit:'Auditoria',sync:'Uso offline','bt-territories':'Base territorial · Terras','bt-detail':'Base territorial · Terra','bt-communities':'Base territorial · Comunidades','bt-community':'Base territorial · Comunidade','bt-alerts':'Base territorial · Alertas'};
+ const PL={map:'Mapa',catalog:'Catálogo de imagens',image:'Detalhe da imagem',compare:'Comparação temporal',thematic:'Mapas temáticos',audit:'Auditoria',sync:'Uso offline','bt-territories':'Terras','bt-detail':'Terra','bt-communities':'Comunidades','bt-community':'Comunidade','bt-alerts':'Alertas'};
  $('#locPag').textContent=PL[view]||'Mapa';
  $$('.nav button[data-view]').forEach(b=>{b.removeAttribute('aria-current');if(b.classList.contains('active'))b.setAttribute('aria-current','page');});
  const ini=n=>{const w=n.split(' ').filter(Boolean);return(w.length>1?w[0][0]+w[1][0]:n.slice(0,2)).toUpperCase();};
@@ -1385,8 +1382,6 @@ $('#dynamicForm').addEventListener('input',()=>{modalDirty=true;});
 $('#dynamicForm').addEventListener('change',()=>{modalDirty=true;});
 $('#modalContinuar').addEventListener('click',()=>{$('#modalDescartar').hidden=true;});
 $('#modalDescartarBtn').addEventListener('click',closeModal);
-function setaSub(){const t=$('#btSeta');if(t)t.textContent=$('#btSub').hidden?'expand_more':'expand_less';}
-$('#btToggle')?.addEventListener('click',()=>{const b=$('#btSub'),o=b.hidden;b.hidden=!o;$('#btToggle').setAttribute('aria-expanded',String(o));setaSub();});
 const sel=$('#profileSelect');
 sel.innerHTML=Object.keys(PROFILES).map(p=>`<option value="${esc(p)}">${esc(p)}</option>`).join('');
 sel.value=profile;
